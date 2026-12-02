@@ -46,6 +46,8 @@ Public store phone, email, and opening hours are configured in `frontend/src/dat
 
 The `Deploy storefront to GitHub Pages` workflow builds and publishes the frontend when changes are pushed to `main`, and attempts to enable Pages automatically. If GitHub blocks that setup, open the repository **Settings → Pages** and set the source to **GitHub Actions**. The public preview will be available at `https://hackerorwot58-dotcom.github.io/rohtash-sweets/` after the workflow succeeds.
 
+Use this storefront workflow for publishing; a generic Jekyll Pages workflow would publish the repository README instead of the Vite website.
+
 This publishes only the storefront frontend. It uses sample products; database-backed accounts, orders, and contact messages remain unavailable until the backend and MongoDB are hosted and configured.
 
 ## Environment configuration

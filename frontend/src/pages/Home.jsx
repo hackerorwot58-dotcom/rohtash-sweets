@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import CategoryCard from '../components/CategoryCard';
 import ProductCard from '../components/ProductCard';
 import useCatalog from '../hooks/useCatalog';
+import { getPublicImageUrl } from '../utils/assets';
 import { api } from '../services/api';
 
 export default function Home() {
@@ -53,10 +54,10 @@ export default function Home() {
 
           <div className="hero-visual" aria-label="Freshly made Indian sweets">
             <div className="hero-photo-frame">
-              <img src="/images/gulab-jamun.jpg" alt="Golden gulab jamun, freshly prepared and dusted with pistachio" />
+              <img src={getPublicImageUrl('/images/gulab-jamun.jpg')} alt="Golden gulab jamun, freshly prepared and dusted with pistachio" />
             </div>
             <div className="hero-photo-inset">
-              <img src="/images/kaju-katli.jpg" alt="Kaju katli and cashew sweets on a festive platter" />
+              <img src={getPublicImageUrl('/images/kaju-katli.jpg')} alt="Kaju katli and cashew sweets on a festive platter" />
             </div>
             <div className="hero-stamp"><Sparkles size={16} /><span>Tradition<br /><strong>in every bite</strong></span></div>
             <div className="hero-vertical-label">A heritage of Indian sweets</div>

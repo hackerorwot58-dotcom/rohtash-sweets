@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { addToCart } from '../redux/cartSlice';
 import ProductCard from '../components/ProductCard';
 import useCatalog from '../hooks/useCatalog';
+import { getPublicImageUrl } from '../utils/assets';
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -34,7 +35,7 @@ export default function ProductDetails() {
   return (
     <>
       <section className="section"><div className="container product-detail-grid">
-        <div style={{ borderRadius: 20, overflow: 'hidden', minHeight: 520 }}><img src={product.image} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
+        <div style={{ borderRadius: 20, overflow: 'hidden', minHeight: 520 }}><img src={getPublicImageUrl(product.image)} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
         <div>
           <span className="eyebrow">{product.category}</span><h1 style={{ color: 'var(--maroon)', fontSize: 48, margin: '10px 0 12px' }}>{product.name}</h1>
           <h2 style={{ color: 'var(--maroon)' }}>₹{variant.price}</h2>

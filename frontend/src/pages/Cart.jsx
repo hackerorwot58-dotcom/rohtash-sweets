@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import { removeFromCart, updateQuantity } from '../redux/cartSlice';
+import { getPublicImageUrl } from '../utils/assets';
 
 export default function Cart() {
   const dispatch = useDispatch();
@@ -18,7 +19,7 @@ export default function Cart() {
         <div className="panel">
           {items.map((item) => (
             <div className="cart-row" key={`${item.id}-${item.weight}`}>
-              <img src={item.image} alt={item.name} style={{ width: 80, height: 80, borderRadius: 10, objectFit: 'cover' }} />
+              <img src={getPublicImageUrl(item.image)} alt={item.name} style={{ width: 80, height: 80, borderRadius: 10, objectFit: 'cover' }} />
               <div><strong>{item.name}</strong><div style={{ color: '#806f64', fontSize: 12, marginTop: 5 }}>{item.weight}</div></div>
               <div className="quantity"><button onClick={() => dispatch(updateQuantity({ id: item.id, weight: item.weight, quantity: item.quantity - 1 }))}><Minus size={14} /></button><span>{item.quantity}</span><button disabled={item.stock && item.quantity >= item.stock} onClick={() => dispatch(updateQuantity({ id: item.id, weight: item.weight, quantity: item.quantity + 1 }))}><Plus size={14} /></button></div>
               <strong style={{ color: 'var(--maroon)' }}>₹{item.price * item.quantity}</strong>

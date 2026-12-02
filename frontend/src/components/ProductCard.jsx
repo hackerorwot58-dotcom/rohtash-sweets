@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { addToCart } from '../redux/cartSlice';
 import { useState } from 'react';
+import { getPublicImageUrl } from '../utils/assets';
 
 export default function ProductCard({ product }) {
   const dispatch = useDispatch();
@@ -50,7 +51,7 @@ export default function ProductCard({ product }) {
     <article className="product-card">
       <div className="product-image">
         <Link className="product-image-link" to={`/product/${product.id}`} aria-label={`View ${product.name}`}>
-          <img src={product.image} alt={product.name} />
+          <img src={getPublicImageUrl(product.image)} alt={product.name} />
         </Link>
         {product.featured && <span className="product-badge">Bestseller</span>}
         <button type="button" className="icon-button wishlist" aria-label={saved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`} onClick={toggleWishlist}>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rohtash Sweets</title>
+    <script>
+      const pagesPrefix = '/rohtash-sweets';
+      const route = window.location.pathname.slice(pagesPrefix.length) || '/';
+      const destination = `${pagesPrefix}/?p=${encodeURIComponent(route + window.location.search + window.location.hash)}`;
+      window.location.replace(destination);
+    </script>
+  </head>
+  <body>
+    Redirecting to Rohtash Sweets...
+  </body>
+</html>

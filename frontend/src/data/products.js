@@ -1,0 +1,51 @@
+export const categories = [
+  { id: 'milk', name: 'Milk Sweets', count: '6 varieties', image: '/images/milk-cake.jpg' },
+  { id: 'bengali', name: 'Bengali Sweets', count: '3 varieties', image: '/images/rasgulla.jpg' },
+  { id: 'kaju', name: 'Kaju Sweets', count: '2 varieties', image: '/images/kaju-katli.jpg' },
+  { id: 'dryfruit', name: 'Dry Fruit Sweets', count: '1 variety', image: '/images/dry-fruit-barfi.jpg' },
+  { id: 'traditional', name: 'Traditional Mithai', count: '9 varieties', image: '/images/jalebi.jpg' },
+  { id: 'laddu', name: 'Laddu', count: '3 varieties', image: '/images/motichoor-laddu.jpg' },
+];
+
+const createProduct = (id, name, category, price, image) => ({
+  id: String(id),
+  name,
+  category,
+  description: `Freshly prepared ${name} made with carefully selected ingredients, traditional recipes, and no compromise on taste or quality.`,
+  ingredients: 'Please contact the shop to confirm ingredients and allergen information.',
+  image,
+  variants: [
+    { weight: '250 g', price, stock: 20 },
+    { weight: '500 g', price: price * 2 - 30, stock: 18 },
+    { weight: '1 kg', price: price * 4 - 100, stock: 12 },
+  ],
+  featured: id <= 4,
+  stock: 20,
+});
+
+export const products = [
+  createProduct(1, 'Kaju Katli', 'Kaju Sweets', 420, '/images/kaju-katli.jpg'),
+  createProduct(2, 'Motichoor Laddu', 'Laddu', 280, '/images/motichoor-laddu.jpg'),
+  createProduct(3, 'Gulab Jamun', 'Traditional Mithai', 240, '/images/gulab-jamun.jpg'),
+  createProduct(4, 'Rasgulla', 'Bengali Sweets', 220, '/images/rasgulla.jpg'),
+  createProduct(5, 'Rasmalai', 'Bengali Sweets', 300, '/images/rasmalai.jpg'),
+  createProduct(6, 'Soan Papdi', 'Traditional Mithai', 180, '/images/soan-papdi.jpg'),
+  createProduct(7, 'Milk Cake', 'Milk Sweets', 260, '/images/milk-cake.jpg'),
+  createProduct(8, 'Peda', 'Milk Sweets', 230, '/images/peda.jpg'),
+  createProduct(9, 'Besan Laddu', 'Laddu', 250, '/images/besan-laddu.jpg'),
+  createProduct(10, 'Jalebi', 'Traditional Mithai', 200, '/images/jalebi.jpg'),
+  createProduct(11, 'Balushahi', 'Traditional Mithai', 210, '/images/balushahi.jpg'),
+  createProduct(12, 'Dry Fruit Barfi', 'Dry Fruit Sweets', 480, '/images/dry-fruit-barfi.jpg'),
+  createProduct(13, 'Kaju Roll', 'Kaju Sweets', 460, '/images/kaju-roll.jpg'),
+  createProduct(14, 'Gajar Halwa', 'Milk Sweets', 280, '/images/gajar-halwa.jpg'),
+  createProduct(15, 'Coconut Laddu', 'Laddu', 240, '/images/coconut-laddu.jpg'),
+  createProduct(16, 'Malpua', 'Traditional Mithai', 220, '/images/malpua.jpg'),
+  createProduct(17, 'Sandesh', 'Bengali Sweets', 260, '/images/sandesh.jpg'),
+  createProduct(18, 'Modak', 'Traditional Mithai', 260, '/images/modak.jpg'),
+  createProduct(19, 'Kalakand', 'Milk Sweets', 280, '/images/kalakand.jpg'),
+  createProduct(20, 'Imarti', 'Traditional Mithai', 220, '/images/imarti.jpg'),
+  createProduct(21, 'Kheer', 'Milk Sweets', 180, '/images/kheer.jpg'),
+  createProduct(22, 'Sooji Halwa', 'Traditional Mithai', 180, '/images/sooji-halwa.jpg'),
+  createProduct(23, 'Jalebi with Rabri', 'Traditional Mithai', 300, '/images/jalebi-rabri.jpg'),
+  createProduct(24, 'Dhoda Barfi', 'Milk Sweets', 320, '/images/dhoda-barfi.jpg'),
+];

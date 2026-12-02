@@ -44,7 +44,7 @@ Public store phone, email, and opening hours are configured in `frontend/src/dat
 
 ## Publish a website preview with GitHub Pages
 
-The `Deploy storefront to GitHub Pages` workflow builds and publishes the frontend when changes are pushed to `main`. In the repository settings, open **Pages** and set the source to **GitHub Actions**. The public preview will be available at `https://hackerorwot58-dotcom.github.io/rohtash-sweets/` after the workflow succeeds.
+The `Deploy storefront to GitHub Pages` workflow builds and publishes the frontend when changes are pushed to `main`, and attempts to enable Pages automatically. If GitHub blocks that setup, open the repository **Settings → Pages** and set the source to **GitHub Actions**. The public preview will be available at `https://hackerorwot58-dotcom.github.io/rohtash-sweets/` after the workflow succeeds.
 
 This publishes only the storefront frontend. It uses sample products; database-backed accounts, orders, and contact messages remain unavailable until the backend and MongoDB are hosted and configured.
 

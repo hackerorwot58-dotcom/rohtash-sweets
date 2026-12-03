@@ -50,6 +50,16 @@ Use this storefront workflow for publishing; a generic Jekyll Pages workflow wou
 
 This publishes only the storefront frontend. It uses sample products; database-backed accounts, orders, and contact messages remain unavailable until the backend and MongoDB are hosted and configured.
 
+## Enable public account registration
+
+The GitHub Pages preview is frontend-only. To enable registration and serve the full site from one origin, this repository includes a Render Blueprint in `render.yaml` that builds the frontend and runs the Express API together.
+
+1. Create a free MongoDB Atlas cluster and database user. Add the connection URI as the `MONGODB_URI` environment variable when Render prompts for it. Keep the database password private.
+2. In Render, choose **New → Blueprint**, connect this GitHub repository, and deploy the `render.yaml` blueprint. Render generates `JWT_SECRET` automatically.
+3. After the Render service is live and `/api/health` reports `"database": "connected"`, open the Render service URL to create a customer account. This is the live full-stack site; the GitHub Pages URL remains a demo preview.
+
+Do not expose database credentials or JWT secrets in frontend variables, source files, or chat messages.
+
 ## Environment configuration
 
 `backend/.env.example` lists supported variables. Keep `.env` private and never commit credentials. Generate a strong JWT secret before using authentication.
